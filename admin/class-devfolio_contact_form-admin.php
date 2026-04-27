@@ -101,6 +101,61 @@ class Devfolio_contact_form_Admin {
 	}
 
 
+	
+  // Add admin menu page
+  public function devfolio_contact_form_add_admin_menu() {
+      add_menu_page(
+          __('Contact Form', 'devfolio_contact_form'),
+          __('Devfolio Contact Form', 'devfolio_contact_form'),
+          'manage_options',
+          'devfolio_contact_form-settings',
+          [$this, 'devfolio_contact_form_options_page'],
+          'dashicons-admin-appearance',
+          25
+      );
+	  add_submenu_page(
+		'devfolio_contact_form-settings',
+        'Contact Form',
+        'Contact Form',
+        'manage_options',
+        'devfolio_contact_form-contact',  // ← different slug
+        [$this, 'devfolio_contact_form_options_page']
+	  );
+  }
+//   add_action('admin_menu', 'devfolio_contact_form_add_admin_menu');
+  
+  // Register settings
+  public function devfolio_contact_form_settings_init() {
+      add_settings_section(
+          'devfolio_contact_form_options_section',
+          __('Contact Form', 'devfolio_contact_form'),
+          function() {
+              
+          },
+          'devfolio_contact_form-settings'
+      );
+  
+      
+  }
+//   add_action('admin_init', 'devfolio_contact_form_settings_init');
+  
+  // Create the options page
+  public function devfolio_contact_form_options_page() {
+      ?>
+      <div class="wrap">
+          <h1><?php echo esc_html(get_admin_page_title()); ?></h1>
+          <form action="options.php" method="post">
+              <?php
+              settings_fields('devfolio_contact_form_options');
+              do_settings_sections('devfolio_contact_form-settings');
+              submit_button();
+              ?>
+          </form>
+      </div>
+      <?php
+  }
+
+
 }
 
 
